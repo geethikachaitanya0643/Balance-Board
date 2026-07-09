@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="tracker">
+        <header>
+            <a href="study-tracker.html" class="nav-link">Previous</a>
+            <a href="pomodoro-tracker.html" class="nav-link">Next</a>
+        </header>
+        <div class="overlay" onclick="toggleSidebar()"></div>
+        <div class="sidebar">
+            <div class="menu-icon" onclick="toggleSidebar()">&#9776;</div>
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="study-tracker.html">Study Tracker</a></li>
+                <li><a href="pomodoro-tracker.html">Pomodoro Tracker</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+            </ul>
+        </div>
+        <h1>Welcome, <span id="userName"></span>! Expense Tracker</h1>
+        <div class="tracker-content">
+            <button onclick="showAddExpense()">Add Expense</button>
+            <button onclick="showViewExpense()">View Expenses</button>
+            <div id="addExpense" style="display:none;">
+                <label>Name: <input type="text" id="expenseName"></label>
+                <label>Amount: <input type="number" id="amount"></label>
+                <label>Category: 
+                    <select id="category" onchange="toggleOtherCategory()">
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </label>
+                <label id="otherCategory" style="display:none;">Other: <input type="text" id="otherCategoryInput"></label>
+                <label>Date: <input type="date" id="date"></label>
+                <button onclick="saveExpense()">Save</button>
+            </div>
+            <div id="viewExpense" style="display:none;">
+                <h3>Expenses</h3>
+                <table id="expenseTable">
+                    <tr><th>Date</th><th>Name</th><th>Amount</th><th>Category</th><th>Actions</th></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Starting: Move profile to top-right and adjust layout -->
+<div class="dashboard">
+    <header>
+        <a href="#" class="nav-link">Previous</a>
+        <a href="#" class="nav-link">Next</a>
+    </header>
+    <div class="overlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar">
+        <div class="menu-icon" onclick="toggleSidebar()">&#9776;</div>
+        <ul>
+            <li><a href="study-tracker.html">Study Tracker</a></li>
+            <li><a href="expense-tracker.html">Expense Tracker</a></li>
+            <li><a href="pomodoro-tracker.html">Pomodoro Tracker</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+        </ul>
+    </div>
+    <div class="top-container">
+        <div class="main-content">
+            <h1>Welcome, <span id="userName"></span>!</h1>
+            <p class="quote">You are at amazing Platform to track your study and expenses buddy!</p>
+        </div>
+        <div class="profile">
+            <button class="profile-icon" onclick="toggleProfile()">👤 Profile</button>
+            <div class="profile-content" style="display:none;">
+                <img id="profileImage" src="" alt="Profile Image">
+                <h2>Profile</h2>
+                <p>Name: <span id="profileName"></span></p>
+                <p>Gender: <span id="profileGender"></span></p>
+                <label>College: <input type="text" id="college"></label>
+                <label>Email: <input type="email" id="email"></label>
+                <label>Photo: <input type="file" id="photo" accept="image/*"></label>
+                <button onclick="updateProfile()">Update</button>
+            </div>
+        </div>
+    </div>
+    <div class="hero-image">"Your are unique one in the universe".</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

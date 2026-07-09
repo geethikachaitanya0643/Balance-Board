@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="tracker">
+        <header>
+            <a href="dashboard.html" class="nav-link">Previous</a>
+            <a href="expense-tracker.html" class="nav-link">Next</a>
+        </header>
+        <div style="padding-top:60px;"></div>
+        <div class="overlay" onclick="toggleSidebar()"></div>
+        <div class="sidebar">
+            <div class="menu-icon" onclick="toggleSidebar()">&#9776;</div>
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="expense-tracker.html">Expense Tracker</a></li>
+                <li><a href="pomodoro-tracker.html">Pomodoro Tracker</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+            </ul>
+        </div>
+        <h1>Welcome, <span id="userName"></span>! Study Tracker</h1>
+        <div class="tracker-content">
+            <label>Subject: <input type="text" id="subject"></label>
+            <label>Task: <input type="text" id="task"></label>
+            <label>Timer (min): <input type="number" id="taskTimer" min="1" max="60" value="5"></label>
+            <button onclick="addTask()">Add Task</button>
+            <h3>Tasks</h3>
+            <ul id="taskList"></ul>
+            <div class="progress-bar">
+                <div id="completionBar" style="width:0%;"></div>
+                <span id="completion">0%</span>
+            </div>
+        </div>
+    </div>
+    <canvas id="confettiCanvas"></canvas>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
